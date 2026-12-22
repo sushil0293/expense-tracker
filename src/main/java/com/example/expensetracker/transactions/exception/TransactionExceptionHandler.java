@@ -8,6 +8,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -34,6 +35,23 @@ public class TransactionExceptionHandler {
             String fieldName = violation.getPropertyPath().toString();
             fieldErrors.put(fieldName, violation.getMessage());
         });
+        return ResponseEntity.badRequest()
+                .body(new ValidationErrorResponse("Transaction validation failed", fieldErrors));
+    }
+
+    @ExceptionHandler(TransactionValidationException.class)
+    public ResponseEntity<ValidationErrorResponse> handleTransactionValidation(
+            TransactionValidationException exception) {
+        return ResponseEntity.badRequest()
+                .body(new ValidationErrorResponse("Transaction validation failed",
+                        exception.getFieldErrors()));
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ValidationErrorResponse> handleUnreadableMessage(
+            HttpMessageNotReadableException exception) {
+        Map<String, String> fieldErrors = new LinkedHashMap<>();
+        fieldErrors.put("request", "Request contains an invalid or malformed field value");
         return ResponseEntity.badRequest()
                 .body(new ValidationErrorResponse("Transaction validation failed", fieldErrors));
     }

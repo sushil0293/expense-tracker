@@ -12,6 +12,7 @@ import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 @DataJpaTest
 class TransactionRepositoryIntegrationTest {
@@ -37,5 +38,40 @@ class TransactionRepositoryIntegrationTest {
         assertEquals(TransactionCategory.FOOD, saved.getCategory());
         assertEquals(LocalDate.of(2026, 12, 22), saved.getTransactionDate());
         assertEquals("  Groceries  ", saved.getDescription());
+    }
+
+    @Test
+    void persistsTransactionWithNullDescription() {
+        Transaction transaction = new Transaction();
+        transaction.setType(TransactionType.EXPENSE);
+        transaction.setAmount(new BigDecimal("10.00"));
+        transaction.setCategory(TransactionCategory.TRANSPORT);
+        transaction.setTransactionDate(LocalDate.of(2026, 12, 23));
+        transaction.setDescription(null);
+
+        Transaction saved = transactionRepository.saveAndFlush(transaction);
+
+        assertNotNull(saved.getId());
+        assertNotNull(saved.getCreatedAt());
+        assertEquals(TransactionType.EXPENSE, saved.getType());
+        assertEquals(new BigDecimal("10.00"), saved.getAmount());
+        assertEquals(TransactionCategory.TRANSPORT, saved.getCategory());
+        assertEquals(LocalDate.of(2026, 12, 23), saved.getTransactionDate());
+        assertNull(saved.getDescription());
+    }
+
+    @Test
+    void persistsExpenseWithNullDescription() {
+        Transaction transaction = new Transaction();
+        transaction.setType(TransactionType.EXPENSE);
+        transaction.setAmount(new BigDecimal("10.00"));
+        transaction.setCategory(TransactionCategory.OTHER);
+        transaction.setTransactionDate(LocalDate.of(2026, 12, 22));
+        transaction.setDescription(null);
+
+        Transaction saved = transactionRepository.saveAndFlush(transaction);
+
+        assertNotNull(saved.getId());
+        assertNull(saved.getDescription());
     }
 }

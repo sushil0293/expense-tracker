@@ -1,0 +1,4 @@
+com\example\expensetracker\transactions\service\TransactionServiceTest.class
+com\example\expensetracker\transactions\controller\TransactionControllerTest.class
+com\example\expensetracker\transactions\repository\TransactionRepositoryIntegrationTest.class
+com\example\expensetracker\transactions\service\TransactionCategoryTest.class
