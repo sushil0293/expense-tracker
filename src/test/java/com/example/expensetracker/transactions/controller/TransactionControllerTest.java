@@ -80,6 +80,50 @@ class TransactionControllerTest {
     }
 
     @Test
+    void returns201ForValidIncome() throws Exception {
+        CreateTransactionRequest request = validExpenseRequest();
+        request.setType(TransactionType.INCOME);
+        request.setCategory(TransactionCategory.SALARY);
+        request.setDescription("Monthly salary");
+        TransactionResponse response = new TransactionResponse(
+                2L,
+                TransactionType.INCOME,
+                new BigDecimal("3000.00"),
+                TransactionCategory.SALARY,
+                request.getTransactionDate(),
+                "Monthly salary",
+                LocalDateTime.of(2026, 12, 22, 10, 30));
+
+        when(transactionService.create(any(CreateTransactionRequest.class))).thenReturn(response);
+
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.type").value("INCOME"))
+                .andExpect(jsonPath("$.category").value("SALARY"))
+                .andExpect(jsonPath("$.amount").value("3000.00"));
+    }
+
+    @Test
+    void returns400ForIncomeCategoryMismatch() throws Exception {
+        CreateTransactionRequest request = validExpenseRequest();
+        request.setType(TransactionType.INCOME);
+        request.setCategory(TransactionCategory.FOOD);
+
+        when(transactionService.create(any(CreateTransactionRequest.class)))
+                .thenThrow(new TransactionValidationException(
+                        Map.of("category", "Category is not valid for the selected transaction type")));
+
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Transaction validation failed"))
+                .andExpect(jsonPath("$.fieldErrors.category").exists());
+    }
+
+    @Test
     void returns400ForMissingRequiredField() throws Exception {
         mockMvc.perform(post("/api/v1/transactions")
                         .contentType(MediaType.APPLICATION_JSON)

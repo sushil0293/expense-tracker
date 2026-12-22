@@ -89,16 +89,45 @@ class TransactionServiceTest {
     }
 
     @Test
-    void rejectsIncomeDuringExpenseMvp() {
+    void createsIncomeWithIncomeOnlyAndSharedCategories() {
+        for (TransactionCategory category : new TransactionCategory[] {
+                TransactionCategory.SALARY,
+                TransactionCategory.FREELANCE,
+                TransactionCategory.OTHER}) {
+            CreateTransactionRequest request = validExpenseRequest();
+            request.setType(TransactionType.INCOME);
+            request.setCategory(category);
+            request.setAmount(new BigDecimal("3000.00"));
+            request.setDescription("  Monthly income  ");
+
+            Transaction saved = new Transaction();
+            saved.setType(TransactionType.INCOME);
+            saved.setAmount(request.getAmount());
+            saved.setCategory(category);
+            saved.setTransactionDate(request.getTransactionDate());
+            saved.setDescription("Monthly income");
+            when(repository.save(any(Transaction.class))).thenReturn(saved);
+
+            TransactionResponse response = service.create(request);
+
+            assertEquals(TransactionType.INCOME, response.getType());
+            assertEquals(category, response.getCategory());
+            assertEquals("Monthly income", response.getDescription());
+        }
+    }
+
+    @Test
+    void rejectsExpenseOnlyCategoryForIncome() {
         CreateTransactionRequest request = validExpenseRequest();
         request.setType(TransactionType.INCOME);
+        request.setCategory(TransactionCategory.FOOD);
 
         TransactionValidationException exception = assertThrows(
                 TransactionValidationException.class,
                 () -> service.create(request));
 
-        assertEquals("Only expense transactions are supported during the Expense MVP",
-                exception.getFieldErrors().get("type"));
+        assertEquals("Category is not valid for the selected transaction type",
+                exception.getFieldErrors().get("category"));
         verify(repository, never()).save(any(Transaction.class));
     }
 

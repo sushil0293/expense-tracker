@@ -61,6 +61,25 @@ class TransactionRepositoryIntegrationTest {
     }
 
     @Test
+    void persistsIncomeTransactionWithSalaryCategory() {
+        Transaction transaction = new Transaction();
+        transaction.setType(TransactionType.INCOME);
+        transaction.setAmount(new BigDecimal("3000.00"));
+        transaction.setCategory(TransactionCategory.SALARY);
+        transaction.setTransactionDate(LocalDate.of(2026, 12, 22));
+        transaction.setDescription("Monthly salary");
+
+        Transaction saved = transactionRepository.saveAndFlush(transaction);
+
+        assertNotNull(saved.getId());
+        assertNotNull(saved.getCreatedAt());
+        assertEquals(TransactionType.INCOME, saved.getType());
+        assertEquals(TransactionCategory.SALARY, saved.getCategory());
+        assertEquals(new BigDecimal("3000.00"), saved.getAmount());
+        assertEquals("Monthly salary", saved.getDescription());
+    }
+
+    @Test
     void persistsExpenseWithNullDescription() {
         Transaction transaction = new Transaction();
         transaction.setType(TransactionType.EXPENSE);

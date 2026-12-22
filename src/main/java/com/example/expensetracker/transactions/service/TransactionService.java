@@ -1,7 +1,6 @@
 package com.example.expensetracker.transactions.service;
 
 import com.example.expensetracker.transactions.domain.Transaction;
-import com.example.expensetracker.transactions.domain.TransactionType;
 import com.example.expensetracker.transactions.dto.CreateTransactionRequest;
 import com.example.expensetracker.transactions.dto.TransactionResponse;
 import com.example.expensetracker.transactions.exception.TransactionValidationException;
@@ -27,8 +26,6 @@ public class TransactionService {
 
         if (request.getType() == null) {
             fieldErrors.put("type", "Type is required");
-        } else if (request.getType().name() == TransactionType.INCOME.name()) {
-            fieldErrors.put("type", "Only expense transactions are supported during the Expense MVP");
         }
 
         BigDecimal amount = request.getAmount();

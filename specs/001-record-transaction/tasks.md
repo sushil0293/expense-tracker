@@ -69,16 +69,16 @@
 
 ### Tests for User Story 2 (write first, expect initial failure)
 
-- [ ] T022 [P] [US2] Extend `src/test/java/com/example/expensetracker/transactions/service/TransactionServiceTest.java` with valid income, invalid income-category combinations, and `OTHER` behavior, covering `data-model.md: Transaction.category` and `data-model.md: Transaction.type`.
-- [ ] T023 [P] [US2] Extend `src/test/java/com/example/expensetracker/transactions/controller/TransactionControllerTest.java` with income `201` and income-category mismatch `400` responses.
-- [ ] T024 [P] [US2] Extend `src/test/java/com/example/expensetracker/transactions/repository/TransactionRepositoryIntegrationTest.java` with income persistence coverage for `data-model.md: Transaction.type`, `data-model.md: Transaction.category`, `data-model.md: Transaction.amount`, and `data-model.md: Transaction.description`.
-- [ ] T025 [US2] Run the Income additions and confirm they fail before implementation for missing income behavior.
+- [X] T022 [P] [US2] Extend `src/test/java/com/example/expensetracker/transactions/service/TransactionServiceTest.java` with valid income, invalid income-category combinations, and `OTHER` behavior, covering `data-model.md: Transaction.category` and `data-model.md: Transaction.type`.
+- [X] T023 [P] [US2] Extend `src/test/java/com/example/expensetracker/transactions/controller/TransactionControllerTest.java` with income `201` and income-category mismatch `400` responses.
+- [X] T024 [P] [US2] Extend `src/test/java/com/example/expensetracker/transactions/repository/TransactionRepositoryIntegrationTest.java` with income persistence coverage for `data-model.md: Transaction.type`, `data-model.md: Transaction.category`, `data-model.md: Transaction.amount`, and `data-model.md: Transaction.description`.
+- [X] T025 [US2] Run the Income additions and confirm they fail before implementation for missing income behavior.
 
 ### Implementation for User Story 2
 
-- [ ] T026 [US2] Extend `src/main/java/com/example/expensetracker/transactions/service/TransactionService.java` to enforce income-only and shared `OTHER` category rules from `data-model.md: Category` and `data-model.md: Transaction.category`, reusing the existing request, entity, repository, and response flow.
-- [ ] T027 [US2] Run the complete service, controller, category, and repository test files and fix failures required for Income integration.
-- [ ] T028 [US2] Run the income quickstart scenarios and verify both transaction types now work through the unchanged `POST /api/v1/transactions` endpoint.
+- [X] T026 [US2] Extend `src/main/java/com/example/expensetracker/transactions/service/TransactionService.java` to enforce income-only and shared `OTHER` category rules from `data-model.md: Category` and `data-model.md: Transaction.category`, reusing the existing request, entity, repository, and response flow.
+- [X] T027 [US2] Run the complete service, controller, category, and repository test files and fix failures required for Income integration.
+- [X] T028 [US2] Run the income quickstart scenarios and verify both transaction types now work through the unchanged `POST /api/v1/transactions` endpoint.
 
 **Checkpoint**: Expense and Income recording both work through the single create-transaction flow.
 
