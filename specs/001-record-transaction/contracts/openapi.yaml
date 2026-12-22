@@ -1,0 +1,102 @@
+openapi: 3.0.3
+info:
+  title: Expense Tracker API
+  version: 1.0.0
+paths:
+  /api/v1/transactions:
+    post:
+      summary: Record an income or expense transaction
+      operationId: createTransaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransactionRequest'
+      responses:
+        '201':
+          description: Transaction recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+        '400':
+          description: One or more fields are invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+        '500':
+          description: Unexpected server error
+components:
+  schemas:
+    CreateTransactionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - amount
+        - category
+        - transactionDate
+      properties:
+        type:
+          type: string
+          enum: [INCOME, EXPENSE]
+        amount:
+          type: string
+          pattern: '^\d+(\.\d{1,2})?$'
+          example: '42.50'
+          description: Positive decimal amount greater than zero
+        category:
+          type: string
+          enum: [FOOD, TRANSPORT, HOUSING, UTILITIES, HEALTH, ENTERTAINMENT, SHOPPING, SALARY, FREELANCE, OTHER]
+          description: >-
+            Expense-only: FOOD, TRANSPORT, HOUSING, UTILITIES, HEALTH, ENTERTAINMENT,
+            SHOPPING. Income-only: SALARY, FREELANCE. OTHER is valid for both types.
+        transactionDate:
+          type: string
+          format: date
+          description: Today or an earlier ISO calendar date
+        description:
+          type: string
+          maxLength: 500
+          nullable: true
+          description: >-
+            Optional description. Surrounding whitespace is trimmed; omitted or blank
+            descriptions are stored and returned as null.
+    TransactionResponse:
+      type: object
+      required: [id, type, amount, category, transactionDate, createdAt]
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [INCOME, EXPENSE]
+        amount:
+          type: string
+          example: '42.50'
+        category:
+          type: string
+          description: >-
+            Category applicability follows the selected transaction type: the expense-only,
+            income-only, and shared OTHER rules defined by the API business contract.
+        transactionDate:
+          type: string
+          format: date
+        description:
+          type: string
+          maxLength: 500
+          nullable: true
+          description: Trimmed description, or null when omitted or blank.
+    ValidationErrorResponse:
+      type: object
+      required: [message, fieldErrors]
+      properties:
+        message:
+          type: string
+          example: Transaction validation failed
+        fieldErrors:
+          type: object
+          additionalProperties:
+            type: string
