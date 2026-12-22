@@ -21,12 +21,12 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 Create the `TransactionType` enum for `INCOME` and `EXPENSE` in `src/main/java/com/example/expensetracker/transactions/domain/TransactionType.java`.
-- [ ] T006 [P] Create the predefined `TransactionCategory` enum in `src/main/java/com/example/expensetracker/transactions/domain/TransactionCategory.java`, with expense-only, income-only, and shared `OTHER` applicability per `data-model.md: Category`.
-- [ ] T007 Create the `Transaction` JPA entity with `id`, `type`, `amount`, `category`, `transactionDate`, `description`, and `createdAt` fields in `src/main/java/com/example/expensetracker/transactions/domain/Transaction.java`, following `data-model.md: Transaction` and `data-model.md: Persistence Mapping`.
-- [ ] T008 [P] Create the `TransactionRepository` Spring Data JPA interface in `src/main/java/com/example/expensetracker/transactions/repository/TransactionRepository.java`.
-- [ ] T009 [P] Create field-based validation error DTOs in `src/main/java/com/example/expensetracker/transactions/dto/ValidationErrorResponse.java`.
-- [ ] T010 Implement a shared REST exception handler in `src/main/java/com/example/expensetracker/transactions/exception/TransactionExceptionHandler.java` that returns `400` field errors for validation failures and `500` for unexpected failures.
+- [X] T005 Create the `TransactionType` enum for `INCOME` and `EXPENSE` in `src/main/java/com/example/expensetracker/transactions/domain/TransactionType.java`.
+- [X] T006 [P] Create the predefined `TransactionCategory` enum in `src/main/java/com/example/expensetracker/transactions/domain/TransactionCategory.java`, with expense-only, income-only, and shared `OTHER` applicability per `data-model.md: Category`.
+- [X] T007 Create the `Transaction` JPA entity with `id`, `type`, `amount`, `category`, `transactionDate`, `description`, and `createdAt` fields in `src/main/java/com/example/expensetracker/transactions/domain/Transaction.java`, following `data-model.md: Transaction` and `data-model.md: Persistence Mapping`.
+- [X] T008 [P] Create the `TransactionRepository` Spring Data JPA interface in `src/main/java/com/example/expensetracker/transactions/repository/TransactionRepository.java`.
+- [X] T009 [P] Create field-based validation error DTOs in `src/main/java/com/example/expensetracker/transactions/dto/ValidationErrorResponse.java`.
+- [X] T010 Implement a shared REST exception handler in `src/main/java/com/example/expensetracker/transactions/exception/TransactionExceptionHandler.java` that returns `400` field errors for validation failures and `500` for unexpected failures.
 
 **Checkpoint**: Shared application, persistence, category model, and error handling are ready.
 
